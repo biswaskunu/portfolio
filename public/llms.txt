@@ -1,26 +1,36 @@
 # Biswash Rath
 
-> Biswash Rath is a Rust backend developer and Computer Science undergraduate based in Bhubaneswar, Odisha, India, and is open to remote software engineering internships. He builds backend systems and developer tools with Rust, Axum, Tokio and PostgreSQL, including identity and access management, asynchronous services, system monitoring, bytecode virtual machines and tamper-evident document systems. His work is published in public GitHub repositories. All content below is server-rendered HTML and readable without JavaScript.
+> Biswash Rath is a Computer Science and Engineering undergraduate and backend-focused software developer based in Bhubaneswar, Odisha, India. He works primarily with Rust, Axum, PostgreSQL and systems programming, and is open to remote software engineering internships. This portfolio is a single-page profile with server-rendered HTML.
 
 ## Pages
 
-- [Home](__SITE_URL__/): Single-page portfolio — hero, selected work, tech stack, activity log, screenshots, contact links.
+- [Home](__SITE_URL__/): Profile, education, selected projects, additional repositories, technical focus, journey and contact information.
 
-## Shipped projects
+## Selected projects
 
-- [IAM Platform](__SITE_URL__/#work): Rust/Axum/PostgreSQL identity & access management backend — users, organizations, roles, permissions; JWT rotation, bcrypt, hashed API keys.
-- [History Guesser](__SITE_URL__/#work): Full-stack GeoGuessr-style game — Rust/Axum + React + Leaflet, JWT auth, per-PR CI previews on Railway + Netlify.
-- [sherlock](__SITE_URL__/#work): Local system monitor — samples CPU/memory/disk/process stats, streams over SSE, correlates past spikes to processes.
-- [miniVM Toolchain](__SITE_URL__/#work): Stack-based bytecode VM, assembler and disassembler in pure Rust (std only).
-- [Coder's Hub](__SITE_URL__/#work): Guided coding-learning platform prototype (SIH 2025 pitch).
-- [Kanban](__SITE_URL__/#work): Drag-and-drop task board with Todo, In Progress and Done columns, task counters and local persistence.
-- [lookaway](__SITE_URL__/#work): 20-20-20 screen-break CLI with cross-platform notifications.
+- [Sherlock](__SITE_URL__/#work): Local Rust system observability agent with an Axum API, PostgreSQL metrics storage, a live SSE dashboard and process-level performance correlation.
+- [Lala](__SITE_URL__/#work): Lightweight text editor written in C.
+- [History Guesser](__SITE_URL__/#work): Historical geography game built with React, Rust, Axum and PostgreSQL.
+- [ChainDock](__SITE_URL__/#work): Secure digital document management system built with Rust, Axum and PostgreSQL, with role-based access, tamper-evident audit logs and Ed25519 signatures. The project is marked in progress.
+- [IAM Platform](__SITE_URL__/#work): Rust, Axum and PostgreSQL identity and access management backend with JWT authentication and organization-based role permissions.
 
-## In progress
+## Additional repositories
 
-- [ChainDock](__SITE_URL__/#work): SIH 2026 (MHA/NCRB) tamper-evident document management — SHA-256 hash-chained audit log, Ed25519 signatures, Rust/Axum/PostgreSQL.
-- [Java Multiplayer Server](__SITE_URL__/#work): Real-time multiplayer game server in Java.
-- [git-stat-roaster](__SITE_URL__/#work): GitHub stats → funny roast web app (Rust/Axum + React).
+- [Rabithole](https://github.com/biswaskunu/rabithole): Curiosity-driven learning platform concept with interactive knowledge maps, AI explanations and a Rust/Axum backend; in progress.
+- [Scaffold](https://github.com/biswaskunu/scaffold): Local-first collaborative system design canvas with structured architecture graphs and dependency-ordered implementation plans; in progress.
+- [CodersHub](https://github.com/biswaskunu/codersHub): Developer learning hub with programming roadmaps and searchable code snippets.
+- [PR-risk](https://github.com/biswaskunu/PR-risk): Paused pull-request risk analysis experiment.
+- [Clack](https://github.com/biswaskunu/clack): Low-latency Rust CLI for mechanical-keyboard-style typing sounds.
+- [Screen Buddy](https://github.com/biswaskunu/screen-buddy): Voice-assisted Linux desktop HUD for Hermes Agent.
+- [TrashWatch](https://github.com/biswaskunu/TrashWatch): Multiplayer terminal Tetris built with Rust and Axum, with WebSocket spectators and browser chat.
+- [History Guesser Multiplayer](https://github.com/biswaskunu/history-guesser-multiplayer): Java and Netty authoritative multiplayer game server.
+- [Lookaway](https://github.com/biswaskunu/lookaway): Cross-platform Rust CLI for scheduled 20-20-20 screen-break reminders.
+- [Git Stat Roaster](https://github.com/biswaskunu/git-stat-roaster): Rust/Axum web app that analyses GitHub profile statistics and generates humorous roasts.
+- [miniVM Toolchain](https://github.com/biswaskunu/rust_project_minvm): Pure Rust stack-based virtual machine, assembler, disassembler and debugger.
+
+## Technical focus
+
+Rust, Axum, Tokio, PostgreSQL, SQLx, REST API design, authentication and authorization, asynchronous programming, systems programming, Java and React.
 
 ## Links
 

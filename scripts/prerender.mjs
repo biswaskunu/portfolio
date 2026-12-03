@@ -27,10 +27,12 @@ const appHtml = render();
 // Fail the build loudly instead of silently deploying a root div
 // crawlers can't read.
 const REQUIRED_TEXT = [
-  'class="hero-heading"', // primary editorial heading
-  "systems behind the screen", // hero introduction
-  "IAM Platform", // selected project
-  "Apache Iggy", // open-source contribution
+  'class="hero-name-centered"', // current centered editorial heading
+  "Sherlock", // featured project
+  "Lala", // featured project
+  "History Guesser", // featured project
+  "ChainDock", // featured project
+  "IAM Platform", // featured project
   "Biswash Rath", // structured identity
   'type="application/ld+json"', // structured data must ship in the HTML
 ];
@@ -82,6 +84,24 @@ for (const file of TOKEN_FILES) {
   if (/__(SITE_URL|LASTMOD)__/.test(content)) {
     throw new Error(`prerender: unresolved build token left in dist/${file}`);
   }
+}
+
+// Validate the final crawl surface, not the source template. This catches
+// regressions where placeholders accidentally reach production output.
+const finalHtml = await readFile(indexPath, "utf8");
+const canonical = finalHtml.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i)?.[1];
+if (!canonical || !canonical.startsWith("https://")) {
+  throw new Error(`prerender: canonical URL must be absolute HTTPS (found: ${canonical ?? "missing"})`);
+}
+const robots = await readFile(path.join(distDir, "robots.txt"), "utf8");
+const sitemapUrl = robots.match(/^Sitemap:\s*(\S+)/mi)?.[1];
+if (!sitemapUrl || !sitemapUrl.startsWith("https://")) {
+  throw new Error(`prerender: robots.txt must contain an absolute HTTPS Sitemap URL (found: ${sitemapUrl ?? "missing"})`);
+}
+const sitemap = await readFile(path.join(distDir, "sitemap.xml"), "utf8");
+const sitemapLoc = sitemap.match(/<loc>([^<]+)<\/loc>/i)?.[1];
+if (!sitemapLoc || !sitemapLoc.startsWith("https://")) {
+  throw new Error(`prerender: sitemap.xml must contain an absolute HTTPS <loc> (found: ${sitemapLoc ?? "missing"})`);
 }
 
 console.log(

@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PROJECTS, LOG_ENTRIES, GALLERY_ITEMS } from "./data/data.js";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const featured = ["sherlock", "lala", "history-guesser", "chaindock", "iam-platform"];
 const projectVisuals = {
@@ -99,16 +95,58 @@ function Contact() {
 
 export default function Editorial() {
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray(".reveal-up").forEach((el) => {
-        gsap.fromTo(el, { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.85, ease: "power3.out", delay: parseFloat(getComputedStyle(el).getPropertyValue("--reveal-delay")) || 0, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
-      });
-      gsap.fromTo(".hero-heading span", { yPercent: 110, rotate: 2 }, { yPercent: 0, rotate: 0, duration: 1.05, stagger: 0.12, ease: "power4.out", delay: 0.2 });
-      gsap.fromTo(".portrait-frame img", { scale: 1.12 }, { scale: 1, duration: 1.5, ease: "power3.out", delay: 0.25 });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Keep GSAP and ScrollTrigger out of the initial route's critical bundle.
+    // They are only needed for decorative motion after the page has hydrated.
+    let cancelled = false;
+    let context;
+
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([gsapModule, scrollTriggerModule]) => {
+        if (cancelled) return;
+        const gsap = gsapModule.gsap;
+        const ScrollTrigger = scrollTriggerModule.ScrollTrigger;
+        gsap.registerPlugin(ScrollTrigger);
+        context = gsap.context(() => {
+          gsap.utils.toArray(".reveal-up").forEach((el) => {
+            const delay = Number.parseFloat(
+              getComputedStyle(el).getPropertyValue("--reveal-delay")
+            ) || 0;
+            gsap.fromTo(
+              el,
+              { y: 34, autoAlpha: 0 },
+              {
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.85,
+                ease: "power3.out",
+                delay,
+                scrollTrigger: { trigger: el, start: "top 88%", once: true },
+              }
+            );
+          });
+          gsap.fromTo(
+            ".hero-name-centered",
+            { y: 18, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 0.9, ease: "power4.out", delay: 0.12 }
+          );
+          gsap.fromTo(
+            ".about-original-portrait img",
+            { scale: 1.04 },
+            { scale: 1, duration: 1.2, ease: "power3.out", delay: 0.18 }
+          );
+        });
+      }
+    ).catch((error) => {
+      // Motion is progressive enhancement; the page remains fully usable.
+      console.warn("Decorative motion could not be initialised:", error);
     });
-    return () => ctx.revert();
+
+    return () => {
+      cancelled = true;
+      context?.revert();
+    };
   }, []);
   return <div className="editorial-site"><SiteHeader/><main><Hero/><About/><Marquee/><Work/><Journey/><Contact/></main><footer className="editorial-footer"><a href="#top" className="footer-mark">BR.</a><span>© {new Date().getFullYear()} BISWASH RATH</span><a href="#top">BACK TO TOP ↑</a><span>DESIGNED WITH INTENTION. BUILT WITH CODE.</span></footer></div>;
 }
