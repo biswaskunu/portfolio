@@ -27,12 +27,11 @@ const appHtml = render();
 // Fail the build loudly instead of silently deploying a root div
 // crawlers can't read.
 const REQUIRED_TEXT = [
-  'class="hero-title"', // the h1 itself (SplitText splits it per char,
-                        // so its text lands in the DOM as adjacent spans)
-  "build the kind of backend infrastructure", // the hero bio
-  "IAM Platform", // project names
-  "Biswash Rath", // identity (footer)
-  "Who is Biswash Rath?", // the About FAQ (visible Q&A)
+  'class="hero-heading"', // primary editorial heading
+  "systems behind the screen", // hero introduction
+  "IAM Platform", // selected project
+  "Apache Iggy", // open-source contribution
+  "Biswash Rath", // structured identity
   'type="application/ld+json"', // structured data must ship in the HTML
 ];
 for (const text of REQUIRED_TEXT) {

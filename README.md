@@ -1,6 +1,6 @@
 # Biswash Rath — Portfolio
 
-Personal portfolio for **Biswash Rath**, a Rust backend developer and Computer Science undergraduate based in Bhubaneswar, Odisha, India. The site is built with React and Vite and is prerendered at build time so search engines and AI search crawlers can read its content without executing JavaScript.
+Personal portfolio for **Biswash Rath**, a Rust backend developer and Computer Science undergraduate based in Bhubaneswar, Odisha, India. The visual system is an editorial, dark portfolio with oversized typography, personal storytelling, selected project case studies, an open-source feature, and restrained scroll-triggered reveals. Built with React, Vite and GSAP; prerendered at build time so search engines and AI search crawlers can read its content without executing JavaScript.
 
 ## Development
 
@@ -19,6 +19,14 @@ npm run preview
 ```
 
 The build creates the client bundle, renders the React app to static HTML, and fills the canonical URL tokens in `index.html`, `robots.txt`, `sitemap.xml`, and `llms.txt`. The single source of truth for the public origin is `src/data/site.js`.
+
+## Design and motion
+
+- `src/Editorial.jsx` contains the portfolio sections and content composition.
+- `src/index.css` contains the responsive editorial design system.
+- GSAP + ScrollTrigger power entrance and viewport reveals; native scrolling is preserved.
+- `prefers-reduced-motion` disables non-essential motion.
+- The original portrait, BR favicon, social preview assets, canonical metadata, sitemap, robots file and structured data are retained.
 
 ## SEO and discovery
 
