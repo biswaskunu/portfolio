@@ -34,7 +34,7 @@ function ProjectVisual({ project }) {
 function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const links = [["Work", "#work"], ["About", "#about"], ["Open source", "#opensource"], ["Contact", "#contact"]];
-  return <header className="editorial-header"><a className="wordmark" href="#top" aria-label="Biswash Rath home"><span className="wordmark-mark">BR</span><span>BISWASH RATH</span></a>
+  return <header className="editorial-header"><a className="wordmark" href="#top" aria-label="Biswash Rath home">Biswash Rath</a>
     <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(v => !v)}><span/><span/></button>
     <nav className={menuOpen ? "nav-open" : ""} aria-label="Main navigation">{links.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a className="nav-contact" href="mailto:kunubiswas2@gmail.com">Let's talk <Arrow diagonal /></a></nav>
   </header>;
@@ -42,17 +42,20 @@ function SiteHeader() {
 
 function Hero() {
   return <section className="hero-editorial" id="top">
-    <div className="hero-topline"><span>INDEPENDENT DEVELOPER · BHUBANESWAR, INDIA</span><span className="availability"><i/> OPEN TO REMOTE OPPORTUNITIES</span></div>
+    <div className="hero-topline"><span><i/> SOFTWARE ENGINEER · DEVELOPER.</span><span className="availability">BASED IN INDIA · THINKING BEYOND</span></div>
+    <div className="hero-side hero-side-left"><span>01 / PRESENCE</span><b>＋</b><p>ENGINEERING<br/>DEVELOPMENT<br/>PROBLEM SOLVING</p></div>
     <div className="hero-main">
-      <div className="hero-copy">
-        <p className="eyebrow hero-kicker">A HUMAN PERSPECTIVE ON TECHNOLOGY</p>
-        <h1 className="hero-heading"><span>Building</span><span>the <em>unseen</em></span><span>systems<span className="period">.</span></span></h1>
-        <p className="hero-intro">I'm <strong>Biswash Rath</strong> — a computer science undergrad and backend developer drawn to the systems behind the screen. I turn complex ideas into dependable software, mostly with Rust.</p>
-        <div className="hero-links"><a className="text-link" href="#work">Explore selected work <Arrow /></a><a className="quiet-link" href="https://github.com/biswaskunu" target="_blank" rel="noreferrer">GITHUB ↗</a></div>
+      <div className="hero-portrait-stage">
+        <img className="hero-cutout" src="/biswash-rath-cutout.png" alt="Biswash Rath" fetchPriority="high" width="1008" height="567" />
+        <p className="hero-overline">A HUMAN PERSPECTIVE ON TECHNOLOGY</p>
+        <h1 className="hero-name">Biswash Rath</h1>
       </div>
-      <figure className="portrait-frame"><img src="/biswash-rath-profile.webp" alt="Portrait of Biswash Rath" fetchPriority="high" width="960" height="1280"/><figcaption><span>01 / THE BUILDER</span><span>ODISHA, IN</span></figcaption><span className="portrait-stamp">BR<span>—</span></span></figure>
+      <div className="hero-intro-wrap">
+        <p className="hero-intro">I build scalable web applications,<br/> solve complex problems and love technology.</p>
+        <div className="hero-links"><a className="hero-pill-link" href="#work">Explore my work <span>↓</span></a><a className="quiet-link" href="mailto:kunubiswas2@gmail.com">Start a conversation ↗</a></div>
+      </div>
     </div>
-    <div className="hero-bottom"><span>SCROLL TO EXPLORE <span className="scroll-line"/></span><p>Curiosity first. <em>Engineering always.</em></p></div>
+    <div className="hero-bottom"><span>SCROLL TO DISCOVER <span className="scroll-line">↓</span></span><p>BUILDING &amp; LEARNING THROUGH CODE</p><span>AN ONGOING EXPLORATION</span></div>
   </section>;
 }
 
