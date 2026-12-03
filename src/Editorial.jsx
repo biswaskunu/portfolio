@@ -41,21 +41,15 @@ function SiteHeader() {
 }
 
 function Hero() {
-  return <section className="hero-editorial" id="top">
-    <div className="hero-topline"><span><i/> SOFTWARE ENGINEER · DEVELOPER.</span><span className="availability">BASED IN INDIA · THINKING BEYOND</span></div>
-    <div className="hero-side hero-side-left"><span>01 / PRESENCE</span><b>＋</b><p>ENGINEERING<br/>DEVELOPMENT<br/>PROBLEM SOLVING</p></div>
-    <div className="hero-main">
-      <div className="hero-portrait-stage">
-        <img className="hero-cutout" src="/biswash-rath-cutout.png" alt="Biswash Rath" fetchPriority="high" width="1008" height="567" />
-        <p className="hero-overline">A HUMAN PERSPECTIVE ON TECHNOLOGY</p>
-        <h1 className="hero-name">Biswash Rath</h1>
-      </div>
-      <div className="hero-intro-wrap">
-        <p className="hero-intro">I build scalable web applications,<br/> solve complex problems and love technology.</p>
-        <div className="hero-links"><a className="hero-pill-link" href="#work">Explore my work <span>↓</span></a><a className="quiet-link" href="mailto:kunubiswas2@gmail.com">Start a conversation ↗</a></div>
-      </div>
+  return <section className="hero-editorial hero-centered" id="top">
+    <div className="hero-topline"><span><i/> SOFTWARE ENGINEER · BACKEND DEVELOPER</span><span className="availability">BASED IN BHUBANESWAR, INDIA</span></div>
+    <div className="hero-centered-content">
+      <p className="hero-centered-kicker">BUILDING SYSTEMS · LEARNING IN PUBLIC</p>
+      <h1 className="hero-name-centered">Biswash Rath<span>.</span></h1>
+      <p className="hero-centered-sub">Backend-focused software engineer, curious about systems, data and the details behind reliable software.</p>
+      <a className="hero-scroll-link" href="#about">SCROLL TO KNOW ME <span>↓</span></a>
     </div>
-    <div className="hero-bottom"><span>SCROLL TO DISCOVER <span className="scroll-line">↓</span></span><p>BUILDING &amp; LEARNING THROUGH CODE</p><span>AN ONGOING EXPLORATION</span></div>
+    <div className="hero-bottom"><span>SOFTWARE · SYSTEMS · OPEN SOURCE</span><p>BUILDING &amp; LEARNING THROUGH CODE</p><span>AN ONGOING EXPLORATION</span></div>
   </section>;
 }
 
@@ -74,9 +68,23 @@ function Work() {
 }
 
 function About() {
-  return <section className="section about-section" id="about"><div className="section-top"><Reveal><p className="eyebrow">02 — A LITTLE CONTEXT</p><h2 className="section-heading">More than<br/><em>the code.</em></h2></Reveal><Reveal className="section-aside" delay={0.1}><p>Good engineering starts with curiosity — and gets better when you understand the people and problems around it.</p></Reveal></div>
-    <div className="about-grid"><Reveal className="about-statement"><p>I'm currently pursuing a B.Tech in Computer Science at <strong>Silicon Institute of Technology</strong>, where I get to turn late-night questions into working prototypes.</p><p>My focus is backend engineering: APIs, authentication, data modelling, async systems and the details that make software reliable. I care about understanding how things work, not just which library makes them work.</p><p>Outside the editor, you'll probably find me solving a cube, reading about science, or chasing the next interesting problem.</p></Reveal><Reveal className="about-facts" delay={0.12}><div className="fact"><span>EDUCATION</span><strong>B.Tech · Computer Science</strong><small>Silicon Institute of Technology, Bhubaneswar</small></div><div className="fact"><span>ACADEMIC RECORD</span><strong>9.58 <small>/ 10</small></strong><small>Year-one CGPA</small></div><div className="fact"><span>BASED IN</span><strong>Bhubaneswar, India</strong><small>Working remotely, everywhere</small></div></Reveal></div>
-    <div className="stats-row">{HERO_STATS.slice(0,3).map(s=><div className="stat-block" key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>
+  return <section className="section about-section about-intro-section" id="about">
+    <div className="about-profile-grid">
+      <Reveal className="about-profile-copy">
+        <p className="eyebrow">01 — THE PERSON BEHIND THE CODE</p>
+        <h2 className="about-profile-name">Biswash<br/><em>Rath.</em></h2>
+        <p className="about-profile-lede">Computer Science undergraduate · Backend developer · Builder</p>
+        <div className="about-profile-facts">
+          <div className="profile-fact"><span>QUALIFICATION</span><strong>B.Tech, Computer Science &amp; Engineering</strong><small>Silicon Institute of Technology · Bhubaneswar</small></div>
+          <div className="profile-fact"><span>ACADEMIC PERFORMANCE</span><strong>9.58 <small>/ 10 CGPA</small></strong><small>First-year aggregate</small></div>
+          <div className="profile-fact"><span>CURRENT FOCUS</span><strong>Backend &amp; systems engineering</strong><small>APIs · Authentication · Data modelling · Async systems</small></div>
+        </div>
+        <div className="profile-skills"><span className="profile-skills-label">TECH I WORK WITH</span><div>{["Rust", "Axum", "PostgreSQL", "Tokio", "SQLx", "Java", "React", "Docker", "Linux"].map(skill=><span key={skill}>{skill}</span>)}</div></div>
+      </Reveal>
+      <Reveal className="about-profile-visual" delay={0.12}>
+        <figure className="about-original-portrait"><img src="/biswash-rath-profile.webp" alt="Portrait of Biswash Rath" width="960" height="1280" loading="lazy" decoding="async"/><figcaption><span>BHUBANESWAR, INDIA</span><span>01 / PROFILE</span></figcaption></figure>
+      </Reveal>
+    </div>
   </section>;
 }
 
@@ -108,5 +116,5 @@ export default function Editorial() {
     });
     return () => ctx.revert();
   }, []);
-  return <div className="editorial-site"><SiteHeader/><main><Hero/><Marquee/><Work/><About/><OpenSource/><Journey/><Contact/></main><footer className="editorial-footer"><a href="#top" className="footer-mark">BR.</a><span>© {new Date().getFullYear()} BISWASH RATH</span><a href="#top">BACK TO TOP ↑</a><span>DESIGNED WITH INTENTION. BUILT WITH CODE.</span></footer></div>;
+  return <div className="editorial-site"><SiteHeader/><main><Hero/><About/><Marquee/><Work/><OpenSource/><Journey/><Contact/></main><footer className="editorial-footer"><a href="#top" className="footer-mark">BR.</a><span>© {new Date().getFullYear()} BISWASH RATH</span><a href="#top">BACK TO TOP ↑</a><span>DESIGNED WITH INTENTION. BUILT WITH CODE.</span></footer></div>;
 }
