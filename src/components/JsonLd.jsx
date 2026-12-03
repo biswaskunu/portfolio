@@ -18,6 +18,7 @@ import {
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const PAGE_ID = `${SITE_URL}/#page`;
+const PROFILE_IMAGE = `${SITE_URL}/biswash-rath-profile.webp`;
 
 const GITHUB_URL = "https://github.com/biswaskunu";
 const LINKEDIN_URL = "https://linkedin.com/in/biswash-rath-25a871379";
@@ -55,6 +56,14 @@ export function buildJsonLd() {
         name: SITE_NAME,
         alternateName: "biswaskunu",
         url: `${SITE_URL}/`,
+        image: {
+          "@type": "ImageObject",
+          url: PROFILE_IMAGE,
+          contentUrl: PROFILE_IMAGE,
+          width: 960,
+          height: 1280,
+          caption: "Biswash Rath, Rust backend developer",
+        },
         mainEntityOfPage: { "@id": PAGE_ID },
         jobTitle: "Rust Backend Developer",
         email: "mailto:kunubiswas2@gmail.com",
@@ -95,6 +104,17 @@ export function buildJsonLd() {
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": PERSON_ID },
         mainEntity: { "@id": PERSON_ID },
+        primaryImageOfPage: { "@id": `${SITE_URL}/#profile-image` },
+      },
+      {
+        "@type": "ImageObject",
+        "@id": `${SITE_URL}/#profile-image`,
+        url: PROFILE_IMAGE,
+        contentUrl: PROFILE_IMAGE,
+        width: 960,
+        height: 1280,
+        caption: "Biswash Rath, Rust backend developer",
+        representativeOfPage: true,
       },
       {
         "@type": "FAQPage",
